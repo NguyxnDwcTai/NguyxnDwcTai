@@ -1,0 +1,33 @@
+{
+  "title": "JUJUTSU FILE",
+  "name": "NguyxnDwcTai",
+  "handle": "@NguyxnDwcTai",
+  "tags": ["AI", "Python", "RAG"],
+  "contributions": 1296,
+  "next_rank_remaining": 204,
+  "next_rank_name": "Đặc Cấp",
+  "grade_kanji": "一級",
+  "grade_label": "GRADE 1",
+  "stats": [
+    {
+      "value": "Vô Hạn",
+      "label": "Kỷ lục 13 ngày",
+      "has_icon": true
+    },
+    {
+      "value": "0 ngày",
+      "label": "Chuỗi hiện tại",
+      "has_icon": false
+    },
+    {
+      "value": "16 / 30",
+      "label": "Ngày hoạt động",
+      "has_icon": false
+    },
+    {
+      "value": "950",
+      "label": "Đóng góp năm qua",
+      "has_icon": false
+    }
+  ]
+}
