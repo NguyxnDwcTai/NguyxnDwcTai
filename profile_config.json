@@ -1,67 +1,8 @@
 {
   "username": "NguyxnDwcTai",
-  "git_log": [
-    {"hash": "4b5d5bc", "branch": "(HEAD -> main)", "msg": "build: a Claude skill for video editing", "time": "today"},
-    {"hash": "98da9a1", "branch": "", "msg": "learn: applying AI to web development", "time": "this week"},
-    {"hash": "a828148", "branch": "", "msg": "ship: hacom-galaxy", "time": "last month"},
-    {"hash": "47d2c31", "branch": "", "msg": "init: joined GitHub", "time": "2022"}
-  ],
   "stack": [
-    "TypeScript", "JavaScript", "Python", "Java", "React", "Next.js", "Node.js", "NestJS",
-    "Prisma", "PostgreSQL", "FastAPI", "LangChain", "Flutter", "Docker", "Git", "Solidity"
-  ],
-  "stats": {
-    "commits": 441,
-    "prs": 0,
-    "issues": 5,
-    "stars": 63,
-    "repos": 38
-  },
-  "languages": [
-    {"name": "TypeScript", "pct": 31, "color": "#ef4444"},
-    {"name": "JavaScript", "pct": 19, "color": "#dc2626"},
-    {"name": "Python", "pct": 19, "color": "#b91c1c"},
-    {"name": "Jupyter Note...", "pct": 12, "color": "#991b1b"},
-    {"name": "HTML", "pct": 9, "color": "#7f1d1d"},
-    {"name": "Other", "pct": 9, "color": "#52525b"}
-  ],
-  "heatmap": {
-    "total": "2,473",
-    "total_range": "Dec 21, 2025 - Dec 20, 2026",
-    "current_streak": "19 days",
-    "current_range": "Dec 2, 2026 - Dec 20, 2026",
-    "longest_streak": "25 days",
-    "longest_range": "Oct 14, 2026 - Nov 7, 2026"
-  },
-  "projects": [
-    {
-      "name": "TalentBridge",
-      "desc": "AI platform that matches students and employers through CV and job matching.",
-      "tags": ["LangChain", "RAG", "FastAPI"],
-      "lang": "JavaScript",
-      "lang_color": "#eab308"
-    },
-    {
-      "name": "human-resource-management",
-      "desc": "HR system with role-based access, attendance, leave, overtime and payroll parts.",
-      "tags": ["Next.js", "NestJS", "Prisma"],
-      "lang": "TypeScript",
-      "lang_color": "#3b82f6"
-    },
-    {
-      "name": "low-resolution-license-plate-recognition",
-      "desc": "Deep learning pipeline that detects and reads license plates in low-resolution images.",
-      "tags": ["Deep learning", "Vision"],
-      "lang": "Python",
-      "lang_color": "#3b82f6"
-    },
-    {
-      "name": "secure-pharma",
-      "desc": "Pharmacy management system hardened against common web vulnerabilities.",
-      "tags": ["React", "SQL Server", "Security"],
-      "lang": "JavaScript",
-      "lang_color": "#eab308"
-    }
+    "Unity", "Unreal", "C#", "C++", "Godot", "Blender", "HLSL", "OpenGL",
+    "Vulkan", "Three.js", "WebGL", "SDL2", "FMOD", "Git", "Docker", "Python"
   ],
   "socials": [
     {"label": "TikTok", "url": "https://tiktok.com"},
