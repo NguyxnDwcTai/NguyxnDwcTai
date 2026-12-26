@@ -1,10 +1,6 @@
 <p align="center">
   <img src="cute_cat_animated_bg.svg" width="100%" alt="Mèo đeo kính trên nền hồng">
 </p>
-
-<p align="center">
-  <img src="jujutsu_banner.svg" width="100%" alt="Jujutsu File Profile Banner">
-</p>
 <!--
 **NguyxnDwcTai/NguyxnDwcTai** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
