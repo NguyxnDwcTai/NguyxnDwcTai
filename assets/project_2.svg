@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 435 140" width="100%">
+  <rect x="0" y="0" width="435" height="140" rx="10" fill="#120e12" stroke="#2d1a1e" stroke-width="1.5"/>
+  <rect x="20" y="22" width="10" height="10" rx="2" fill="#ef4444"/>
+  <text x="38" y="32" font-family="'JetBrains Mono', 'Fira Code', 'Consolas', monospace" font-size="15" font-weight="700" fill="#e5e7eb">The-Self-Station</text>
+  <text x="20" y="56" font-family="'JetBrains Mono', 'Fira Code', 'Consolas', monospace" font-size="11.5" fill="#9ca3af">The Self Station - Đồ án môn học</text>
+  <text x="20" y="73" font-family="'JetBrains Mono', 'Fira Code', 'Consolas', monospace" font-size="11.5" fill="#9ca3af"></text>
+  <rect x="20" y="86" width="86" height="22" rx="4" fill="#23191d" stroke="#2d1a1e" stroke-width="1"/><text x="63.0" y="101" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'Consolas', monospace" font-size="11" fill="#e5e7eb">JavaScript</text>
+  <circle cx="24" cy="123" r="4" fill="#f1e05a"/>
+  <text x="34" y="127" font-family="'JetBrains Mono', 'Fira Code', 'Consolas', monospace" font-size="11" fill="#9ca3af">JavaScript</text>
+</svg>

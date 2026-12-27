@@ -151,44 +151,38 @@ def render_heatmap(hm: dict) -> str:
 </svg>'''
 
 
-def render_projects(projects: list[dict]) -> str:
-    header_dots = [f'<rect x="{640 + i*12}" y="22" width="8" height="8" rx="2" fill="{RED_BRIGHT if i > 8 else RED_DIM}"/>' for i in range(18)]
-    cards = []
-    for idx, p in enumerate(projects[:4]):
-        col = idx % 2
-        row = idx // 2
-        x = col * 455
-        y = 66 + row * 155
-        tags_svg = []
-        tx = x + 20
-        for t in p["tags"][:3]:
-            tw = len(t) * 7 + 16
-            tags_svg.append(
-                f'<rect x="{tx}" y="{y+86}" width="{tw}" height="22" rx="4" fill="#23191d" stroke="{CARD_BORDER}" stroke-width="1"/>'
-                f'<text x="{tx + tw/2}" y="{y+101}" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{TEXT_MAIN}">{html.escape(t)}</text>'
-            )
-            tx += tw + 8
-
-        desc = html.escape(p["desc"])
-        line1 = desc[:56]
-        line2 = desc[56:112]
-        cards.append(
-            f'<rect x="{x}" y="{y}" width="435" height="140" rx="10" fill="{CARD_BG}" stroke="{CARD_BORDER}" stroke-width="1.5"/>'
-            f'<rect x="{x+20}" y="{y+22}" width="10" height="10" rx="2" fill="{RED_BRIGHT}"/>'
-            f'<text x="{x+38}" y="{y+32}" font-family="{FONT_MONO}" font-size="15" font-weight="700" fill="{TEXT_MAIN}">{html.escape(p["name"])}</text>'
-            f'<text x="{x+20}" y="{y+56}" font-family="{FONT_MONO}" font-size="11.5" fill="{TEXT_MUTED}">{line1}</text>'
-            f'<text x="{x+20}" y="{y+73}" font-family="{FONT_MONO}" font-size="11.5" fill="{TEXT_MUTED}">{line2}</text>'
-            f'{"".join(tags_svg)}'
-            f'<circle cx="{x+24}" cy="{y+123}" r="4" fill="{p["lang_color"]}"/>'
-            f'<text x="{x+34}" y="{y+127}" font-family="{FONT_MONO}" font-size="11" fill="{TEXT_MUTED}">{html.escape(p["lang"])}</text>'
-        )
-
-    height = 66 + ((len(projects[:4]) + 1) // 2) * 155
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 {height}" width="100%">
-  <rect x="0" y="0" width="890" height="50" rx="10" fill="{CARD_BG}" stroke="{CARD_BORDER}" stroke-width="1.5"/>
-  <text x="24" y="31" font-family="{FONT_MONO}" font-size="15" font-weight="700" fill="{TEXT_MAIN}">$ ls projects/</text>
+def render_projects_header() -> str:
+    header_dots = [f'<rect x="{640 + i*12}" y="18" width="8" height="8" rx="2" fill="{RED_BRIGHT if i > 8 else RED_DIM}"/>' for i in range(18)]
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 46" width="100%">
+  <rect x="0" y="0" width="890" height="46" rx="10" fill="{CARD_BG}" stroke="{CARD_BORDER}" stroke-width="1.5"/>
+  <text x="24" y="28" font-family="{FONT_MONO}" font-size="15" font-weight="700" fill="{TEXT_MAIN}">$ ls projects/</text>
   {''.join(header_dots)}
-  {''.join(cards)}
+</svg>'''
+
+
+def render_project_card(p: dict) -> str:
+    tags_svg = []
+    tx = 20
+    for t in p["tags"][:3]:
+        tw = len(t) * 7 + 16
+        tags_svg.append(
+            f'<rect x="{tx}" y="86" width="{tw}" height="22" rx="4" fill="#23191d" stroke="{CARD_BORDER}" stroke-width="1"/>'
+            f'<text x="{tx + tw/2}" y="101" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{TEXT_MAIN}">{html.escape(t)}</text>'
+        )
+        tx += tw + 8
+
+    desc = html.escape(p["desc"])
+    line1 = desc[:56]
+    line2 = desc[56:112]
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 435 140" width="100%">
+  <rect x="0" y="0" width="435" height="140" rx="10" fill="{CARD_BG}" stroke="{CARD_BORDER}" stroke-width="1.5"/>
+  <rect x="20" y="22" width="10" height="10" rx="2" fill="{RED_BRIGHT}"/>
+  <text x="38" y="32" font-family="{FONT_MONO}" font-size="15" font-weight="700" fill="{TEXT_MAIN}">{html.escape(p["name"])}</text>
+  <text x="20" y="56" font-family="{FONT_MONO}" font-size="11.5" fill="{TEXT_MUTED}">{line1}</text>
+  <text x="20" y="73" font-family="{FONT_MONO}" font-size="11.5" fill="{TEXT_MUTED}">{line2}</text>
+  {''.join(tags_svg)}
+  <circle cx="24" cy="123" r="4" fill="{p["lang_color"]}"/>
+  <text x="34" y="127" font-family="{FONT_MONO}" font-size="11" fill="{TEXT_MUTED}">{html.escape(p["lang"])}</text>
 </svg>'''
 
 
@@ -223,7 +217,9 @@ def main() -> None:
     (assets / "tech_stack.svg").write_text(render_stack(cfg["stack"]), encoding="utf-8")
     (assets / "git_stats_langs.svg").write_text(render_stats_langs(gh_data["stats"], gh_data["languages"]), encoding="utf-8")
     (assets / "git_heatmap.svg").write_text(render_heatmap(gh_data["heatmap"]), encoding="utf-8")
-    (assets / "projects.svg").write_text(render_projects(gh_data["projects"]), encoding="utf-8")
+    (assets / "projects_header.svg").write_text(render_projects_header(), encoding="utf-8")
+    for idx, proj in enumerate(gh_data["projects"][:4], start=1):
+        (assets / f"project_{idx}.svg").write_text(render_project_card(proj), encoding="utf-8")
     (assets / "social_footer.svg").write_text(render_footer(cfg["socials"]), encoding="utf-8")
     print("Generated all 6 profile SVG sections with live GitHub data.")
 
